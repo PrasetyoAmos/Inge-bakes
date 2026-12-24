@@ -1,0 +1,14 @@
+name = "inge-bakes"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inge-bakes"
+database_id = "c73adbf0-6e40-45b5-8b53-a30fc30e374d"
+
+[triggers]
+crons = ["*/30 * * * *"]
