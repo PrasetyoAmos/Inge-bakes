@@ -20,10 +20,17 @@ async function hashSandi(sandi, salt) {
   const k = await crypto.subtle.importKey("raw", enc.encode(sandi), "PBKDF2", false, ["deriveBits"]);
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: 100000 }, k, 256));
 }
+// Kunci sesi: pakai SESSION_SECRET kalau ada, kalau tidak dibuat acak sekali dan disimpan di D1.
+async function kunciSesi(env) {
+  if (env.SESSION_SECRET?.length >= 32) return env.SESSION_SECRET;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS setelan(nama TEXT PRIMARY KEY, nilai TEXT NOT NULL)").run();
+  await env.DB.prepare("INSERT OR IGNORE INTO setelan VALUES('session_secret',?)").bind(acak(32)).run();
+  return (await env.DB.prepare("SELECT nilai FROM setelan WHERE nama='session_secret'").first()).nilai;
+}
+// Mode cek: admin terbuka tanpa sandi, hanya selama ADMIN_PASSWORD belum diisi dan tanggalnya belum lewat.
+const adminTerbuka = env => !env.ADMIN_PASSWORD && !!env.TANPA_SANDI_SAMPAI && tglWIB() <= env.TANPA_SANDI_SAMPAI;
 async function tanda(env, data) {
-  if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 10 || !env.SESSION_SECRET || env.SESSION_SECRET.length < 32)
-    throw new Salah("Server belum diatur: ADMIN_PASSWORD (min. 10) dan SESSION_SECRET (min. 32)", 500);
-  const k = await crypto.subtle.importKey("raw", enc.encode(env.SESSION_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const k = await crypto.subtle.importKey("raw", enc.encode(await kunciSesi(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", k, enc.encode(data)));
 }
 const buatToken = async (env, siapa, jam) => { const d = `${siapa}.${Date.now() + jam * 36e5}`; return `${d}.${await tanda(env, d)}`; };
@@ -222,7 +229,7 @@ async function api(req, env, url) {
     return json({ token: await buatToken(env, "m" + u.id, 720) });
   }
   if (path === "admin/masuk" && m === "POST") {
-    await tanda(env, "cek");
+    if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 10) throw new Salah("ADMIN_PASSWORD belum diisi (minimal 10 karakter)", 500);
     if (await tanda(env, String(b.sandi || "")) !== await tanda(env, env.ADMIN_PASSWORD)) { await new Promise(r => setTimeout(r, 1500)); throw new Salah("Kata sandi salah", 401); }
     return json({ token: await buatToken(env, "admin", 12) });
   }
@@ -253,7 +260,7 @@ async function api(req, env, url) {
   }
 
   if (!path.startsWith("admin/")) throw new Salah("Tidak ditemukan", 404);
-  if (siapa !== "admin") throw new Salah("Masuk sebagai admin", 401);
+  if (siapa !== "admin" && !adminTerbuka(env)) throw new Salah("Masuk sebagai admin", 401);
   if (path === "admin/ringkasan") {
     await kadaluarsa(db);
     const q = async sql => (await db.prepare(sql).all()).results;
@@ -263,7 +270,7 @@ async function api(req, env, url) {
         FROM orders WHERE status NOT IN ('selesai','batal') OR dibuat > ${Date.now() - 30 * 864e5} ORDER BY deadline, prioritas DESC, CASE WHEN antri_sejak=0 THEN dibuat ELSE antri_sejak END LIMIT 500`))
         .map(o => ({ ...o, alamat: JSON.parse(o.alamat) })),
       produk: await q(`SELECT p.*, COALESCE((SELECT SUM(i.qty) FROM items i JOIN orders o ON o.id=i.order_id WHERE i.sku=p.sku AND o.stok_dipesan=0 AND o.status!='batal'),0) AS kurang FROM produk p ORDER BY rowid`),
-      hariIni: tglWIB(), kapasitas: KAPASITAS_HARIAN,
+      terbuka: adminTerbuka(env), hariIni: tglWIB(), kapasitas: KAPASITAS_HARIAN,
       voucher: await q("SELECT * FROM voucher ORDER BY kode"),
       pembelian: await q("SELECT p.waktu,b.nama,b.satuan,p.supplier,p.qty,p.total FROM pembelian p JOIN bahan b ON b.kode=p.kode ORDER BY p.id DESC LIMIT 30"),
       terlaris: await q(`SELECT i.nama, SUM(i.qty) AS n, SUM(i.qty*i.harga) AS omzet FROM items i JOIN orders o ON o.id=i.order_id WHERE o.status='selesai' AND o.dibuat > ${Date.now() - 30 * 864e5} GROUP BY i.sku ORDER BY n DESC LIMIT 10`),

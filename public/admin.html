@@ -47,9 +47,9 @@ function pesan(t){const e=$("#pesan");e.textContent=t;e.style.display="block";se
 async function api(p,b){const r=await fetch("/api/admin/"+p,{method:b?"POST":"GET",headers:{...(token?{authorization:"Bearer "+token}:{}),"content-type":"application/json"},body:b&&JSON.stringify(b)});
 const d=await r.json();if(r.status===401&&p!=="masuk"){token="";sessionStorage.removeItem("adm");login()}if(!r.ok)throw new Error(d.error);return d}
 function login(){D=null;$("#keluar").hidden=true;$("#app").innerHTML=`<form class="kartu" id="f" style="max-width:340px;margin:40px auto"><p><b>Masuk admin</b></p><input type="password" id="sandi" autocomplete="current-password" aria-label="Kata sandi admin" style="width:100%"><p><button class="u">Masuk</button></p></form>`}
-async function muat(){if(!token)return login();try{D=await api("ringkasan");if(tab==="uang")K=await api("keuangan"+(bulan?"?bulan="+bulan:""));gambar()}catch(e){pesan(e.message)}}
+async function muat(){try{D=await api("ringkasan");if(tab==="uang")K=await api("keuangan"+(bulan?"?bulan="+bulan:""));gambar()}catch(e){pesan(e.message)}}
 const tabel=(h,r)=>`<div class="tabel"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
-function gambar(){$("#keluar").hidden=false;const n=s=>D.orders.filter(o=>o.status===s).length;let isi="";
+function gambar(){$("#keluar").hidden=D.terbuka;const n=s=>D.orders.filter(o=>o.status===s).length;let isi="";
 if(tab==="beranda")isi=beranda();
 else if(tab==="resep")isi=resepTab();
 else if(tab==="voucher")isi=`<p><button data-vc>Buat / ubah voucher</button></p>`+tabel(["Kode","Potongan","Min. belanja","Jenis","Sisa kuota"],D.voucher.map(v=>[v.kode,rp(v.potongan),rp(v.min_belanja),v.ongkir_saja?"Ongkir":"Belanja",v.kuota]));
@@ -64,7 +64,7 @@ else{const l=D.orders.filter(o=>o.status===tab);isi=l.map((o,i)=>{const jam=Math
 return`<div class="kartu"><div class="r"><b>${tab==="antrian"?"#"+(i+1)+" ":""}${o.id}${o.prioritas?' <span class="awas">Prioritas</span>':""}</b><b>${rp(o.total)}</b></div><div>${tenggat(o)}</div><div>${esc(o.isi)}</div>
 <div class="redup">${esc(a.nama)}, ${esc(a.hp)}<br>${esc([a.jalan,a.kec,a.kota,a.prov,a.pos].join(", "))}${a.catatan?"<br>Catatan: "+esc(a.catatan):""}<br>${esc(o.kurir)}, ${jam<24?jam+" jam":Math.floor(jam/24)+" hari"} lalu${o.resi?", resi "+esc(o.resi):""}</div>
 ${o.alasan?`<div class="awas">${esc(o.alasan)}</div>`:""}<div class="aksi">${(AKSI[o.status]||[]).map(([k,t],j)=>`<button class="${j?"":"u"}" data-o="${o.id}" data-a="${k}">${t}</button>`).join("")}${AKTIF.includes(o.status)?`<button data-dl="${o.id}">Ubah deadline</button>`:""}<button data-nota="${o.id}">Cetak nota</button></div></div>`}).join("")||`<div class="kartu">Tidak ada order di sini.</div>`}
-$("#app").innerHTML=`<nav>${TAB.map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}${["beranda","resep","voucher","jadwal","stok","bahan","uang","member","laporan","selesai","batal"].includes(k)?"":" ("+n(k)+")"}</button>`).join("")}</nav>${isi}`}
+$("#app").innerHTML=`${D.terbuka?'<div class="kartu awas">Mode cek: admin tanpa kata sandi. Jangan isi data pelanggan asli.</div>':""}<nav>${TAB.map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}${["beranda","resep","voucher","jadwal","stok","bahan","uang","member","laporan","selesai","batal"].includes(k)?"":" ("+n(k)+")"}</button>`).join("")}</nav>${isi}`}
 function unduh(nama,rows){const aman=v=>{let s=String(v??"");if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(aman).join(",")).join("\n")],{type:"text/csv"}));a.download=nama;a.click()}
 const csv=()=>unduh("order.csv",[["id","status","deadline","nama","hp","isi","total"],...D.orders.map(o=>[o.id,o.status,o.deadline,o.alamat.nama,o.alamat.hp,o.isi,o.total])]);

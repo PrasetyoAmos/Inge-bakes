@@ -12,3 +12,7 @@ database_id = "c73adbf0-6e40-45b5-8b53-a30fc30e374d"
 
 [triggers]
 crons = ["*/30 * * * *"]
+
+# Mode cek tanpa sandi admin. Hapus bagian ini setelah selesai mencoba.
+[vars]
+TANPA_SANDI_SAMPAI = "2026-12-25"
