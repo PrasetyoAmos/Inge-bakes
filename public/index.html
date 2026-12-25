@@ -7,7 +7,7 @@
 <meta name="description" content="Toko online kue kering berbahasa Indonesia. Pembeli memilih produk, mengisi keranjang, alamat kirim, kurir dan metode pembayaran, lalu mengonfirmasi lewat WhatsApp. Tampilan mirip marketplace dengan warna hijau pandan dan kuning mentega.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--pandan:#17614a;--pandan-d:#0f4534;--mentega:#ffd45c;--selai:#b8325a;--tinta:#22302b;--redup:#66756f;--latar:#f1f5f2;--putih:#fff;--garis:#dce5e0;color-scheme:light}
+:root{--pandan:#17614a;--pandan-d:#0f4534;--mentega:#ffd45c;--selai:#b8325a;--tinta:#22302b;--redup:#66756f;--latar:#fdf9ee;--putih:#fff;--garis:#ebe3cc;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--latar);color:var(--tinta);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:76px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 8px;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -18,10 +18,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 <style>
 .wrap{max-width:1100px;margin:auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:var(--pandan);color:#fff}
+header{position:sticky;top:0;z-index:5;background:var(--latar);border-bottom:1px solid var(--garis)}
 header .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.logo{font:700 20px Fraunces,Georgia,serif;color:#fff;text-decoration:none;margin-right:auto}
-#cari{flex:1;min-width:200px;border:0;border-radius:8px;padding:10px 12px;background:#fff;order:3}
+nav .hbtn{color:var(--pandan)}.logo{font:700 22px Fraunces,Georgia,serif;color:var(--pandan);text-decoration:none;margin-right:auto}
+#cari{flex:1;min-width:200px;border:1px solid var(--garis);border-radius:8px;padding:10px 12px;background:#fff;order:3}
 .hbtn{color:#fff;text-decoration:none;font-weight:600;padding:8px 4px}
 .badge{background:var(--mentega);color:var(--tinta);border-radius:99px;padding:0 7px;font-size:12px;font-weight:700}
 @media(min-width:700px){#cari{order:0;max-width:480px}.logo{margin-right:12px}header nav{margin-left:auto}}
@@ -63,6 +63,28 @@ dialog .isi{padding:16px}
 .status{background:var(--mentega);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
 pre{white-space:pre-wrap;background:var(--latar);padding:10px;border-radius:8px;font-size:12px}
 </style>
+<style>
+.hero{background:#f6edd2;border-radius:0 0 44px 44px;padding:30px 0 0;text-align:center;position:relative;overflow:hidden;margin-bottom:64px;overflow:visible}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 45deg,#efe2bb 25%,transparent 0 50%,#efe2bb 0 75%,transparent 0) 0 0/96px 96px;-webkit-mask:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000);mask:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000)}
+.hero>*{position:relative}.hero h1{font-size:clamp(32px,8vw,56px);max-width:none;margin:0 auto 10px}
+.hero h1 span{display:block;animation:naik .7s both}.hero h1 span+span{animation-delay:.15s}.hero p{margin:0 auto 16px;max-width:38ch;animation:naik .7s .3s both}
+.panggung{width:min(300px,72vw);aspect-ratio:1;margin:18px auto -56px;position:relative;animation:apung 4s ease-in-out infinite}
+.panggung div{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 18px 32px #6b4e1630;opacity:0;transform:scale(.6) rotate(-25deg);transition:.8s cubic-bezier(.3,1.4,.5,1)}
+.panggung div.on{opacity:1;transform:none}.panggung svg,.panggung img{width:100%;height:100%;object-fit:cover}
+.judul{text-align:center;margin:30px 0 12px}.judul h2{font-size:26px;margin:0}
+.geser{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0}
+.geser>*{scroll-snap-align:start;flex:0 0 100%;min-width:0}.geser.produk>*{flex-basis:62%}@media(min-width:700px){.geser.produk>*{flex-basis:24%}}
+.banner{border:0;border-radius:18px;padding:26px 22px;min-height:170px;text-align:left;color:#fff;text-decoration:none}.banner b{display:block;font:700 26px/1.2 Fraunces,Georgia,serif;margin-bottom:8px}
+.titik{display:flex;justify-content:center;gap:6px;margin-top:8px}.titik i{width:8px;height:8px;border-radius:9px;background:var(--garis);transition:.3s}.titik i.on{width:22px;background:var(--pandan)}
+.panah{display:flex;justify-content:center;gap:12px;margin-top:8px}.panah button{width:42px;height:42px;border-radius:50%;border:1px solid var(--garis);background:#fff}
+.card{transition:transform .25s,box-shadow .25s;border-radius:16px}.card:hover{transform:translateY(-5px);box-shadow:0 12px 24px #6b4e1622}
+.langkah{background:#f6edd2;border-radius:28px;padding:22px}.langkah ol{margin:0;padding-left:20px}.langkah li{margin:8px 0}
+footer{background:var(--pandan-d);color:#fff;margin-top:36px;padding:24px 0}
+.muncul{animation:naik .7s both}
+.terbang{position:fixed;width:54px;height:54px;border-radius:50%;overflow:hidden;z-index:20;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.7,1),opacity .7s}.terbang svg{width:100%;height:100%}
+.badge.pop{display:inline-block;animation:pop .45s}
+@keyframes naik{from{opacity:0;transform:translateY(24px)}}@keyframes apung{50%{transform:translateY(-12px)}}@keyframes pop{50%{transform:scale(1.7)}}
+</style>
 <header><div class="wrap">
 <a class="logo" href="#beranda">Toples Manis</a>
 <input id="cari" type="search" placeholder="Cari nastar, kastengel, hampers" aria-label="Cari produk">
@@ -99,14 +121,39 @@ function hitung(){const g=garis(),sub=g.reduce((a,c)=>a+c.vr[1]*c.q,0),kg=Math.m
  let diskon=ME?Math.floor(sub*ME.diskon/100):0;if(VC&&VC.kode===S.voucher&&sub>=VC.min_belanja)diskon+=Math.min(VC.potongan,VC.ongkir_saja?ongkir:Math.max(0,sub-diskon));
  const poin=ME&&S.pakaiPoin?Math.min(ME.poin,Math.floor((sub+ongkir-diskon)/2/NILAI)):0;diskon+=poin*NILAI;return{g,sub,kg,ongkir,diskon,total:sub+ongkir-diskon}}
 function badge(){$("#jml").textContent=S.cart.reduce((a,c)=>a+c.q,0)}
+let jeda=[],pantau;
+const diam=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const kartu=p=>`<button class="card" data-buka="${p.id}"><div class="foto">${foto(p)}</div><div class="info"><b>${p.n}</b><span class="harga">${rp(p.v[0][1])}</span><span class="redup">mulai ${p.v[0][0]}</span></div></button>`;
 function beranda(){
- $("#app").innerHTML=`<section class="hero"><div class="wrap"><h1>Kue kering rumahan, dipanggang sesuai pesanan</h1><p>Belanja minimal Rp200.000, pakai kode <b>GRATISONGKIR</b> untuk potongan ongkir sampai Rp20.000.</p><p>Member mendapat poin dan diskon. <a href="#akun">Daftar gratis</a></p></div></section>
- <div class="wrap"><div class="chips">${["Semua","Klasik","Keju","Cokelat","Hampers"].map(k=>`<button class="chip" data-kat="${k}" aria-pressed="${k===kat}">${k}</button>`).join("")}</div>
- <div class="bar"><h2>Pilih kuemu</h2><select id="urut" aria-label="Urutkan"><option value="">Rekomendasi</option><option value="a">Termurah</option><option value="b">Termahal</option></select></div><div class="grid" id="grid"></div></div>`;
- $("#urut").value=urut;grid()}
+ const unggulan=P.slice(0,4),slider=[...P].reverse().slice(0,6);
+ $("#app").innerHTML=`<section class="hero"><div class="wrap"><h1><span>Manisnya pulang,</span><span>satu toples penuh</span></h1><p>Kue kering rumahan, dipanggang sesuai pesanan untuk hari biasa maupun hari raya.</p><button class="btn" data-aksi="katalog">Belanja sekarang</button><div class="panggung">${unggulan.map((p,i)=>`<div class="${i?"":"on"}">${foto(p)}</div>`).join("")}</div></div></section>
+ <div class="wrap"><div class="geser" id="banner" tabindex="0" aria-label="Promo">
+ <button class="banner" style="background:var(--selai)" data-aksi="katalog"><b>Potongan ongkir</b>Pakai kode GRATISONGKIR untuk belanja minimal Rp200.000, selama kuota ada.</button>
+ <a class="banner" style="background:var(--pandan)" href="#akun"><b>Kumpulkan poin</b>Daftar member, dapat poin dan diskon sesuai level.</a>
+ <button class="banner" style="background:#8a5a1f" data-kat="Hampers"><b>Hampers 3 toples</b>Nastar, kastengel, dan putri salju dalam kotak berpita.</button></div>
+ <div class="titik" id="titik"><i class="on"></i><i></i><i></i></div>
+ <div class="judul"><h2>Favorit dari dapur</h2></div><div class="geser produk" id="slider">${slider.map(kartu).join("")}</div>
+ <div class="panah"><button data-geser="-1" aria-label="Sebelumnya">‹</button><button data-geser="1" aria-label="Berikutnya">›</button></div>
+ <div class="judul" data-muncul><h2>Renyahnya terasa sampai gigitan terakhir</h2><p>Kami membuat kue dalam jumlah kecil dan memilih tanggal panggang mengikuti jadwal kirim Anda.</p></div>
+ <div id="katalog" style="scroll-margin-top:130px"><div class="bar"><h2>Semua kue</h2><select id="urut" aria-label="Urutkan"><option value="">Rekomendasi</option><option value="a">Termurah</option><option value="b">Termahal</option></select></div>
+ <div class="chips">${["Semua","Klasik","Keju","Cokelat","Hampers"].map(k=>`<button class="chip" data-kat="${k}" aria-pressed="${k===kat}">${k}</button>`).join("")}</div><div class="grid" id="grid"></div></div>
+ <div class="langkah" data-muncul style="margin-top:30px"><h2>Cara pesan</h2><ol><li>Pilih kue dan masukkan ke keranjang.</li><li>Isi alamat dan tanggal kirim.</li><li>Bayar, lalu konfirmasi ke penjual.</li><li>Pantau statusnya di menu Pesanan.</li></ol></div></div>
+ <footer><div class="wrap"><b class="logo" style="color:#fff">Toples Manis</b><p>Kue kering rumahan.</p></div></footer>`;
+ $("#urut").value=urut;grid();gerak()}
+function gerak(){jeda.forEach(clearInterval);jeda=[];pantau?.disconnect();
+ const b=$("#banner"),titik=()=>{const i=Math.round(b.scrollLeft/(b.clientWidth+12));[...$("#titik").children].forEach((t,j)=>t.classList.toggle("on",i===j))};
+ b.addEventListener("scroll",titik,{passive:true});
+ pantau=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("muncul");pantau.unobserve(x.target)}}));
+ document.querySelectorAll("[data-muncul]").forEach(e=>pantau.observe(e));
+ if(diam)return;let n=0;
+ jeda.push(setInterval(()=>{const l=document.querySelectorAll(".panggung div");if(!l.length)return;l[n%l.length].classList.remove("on");l[++n%l.length].classList.add("on")},2800));
+ jeda.push(setInterval(()=>{if(!b.isConnected||b.matches(":hover,:focus-within"))return;const i=Math.round(b.scrollLeft/(b.clientWidth+12));b.scrollTo({left:((i+1)%3)*(b.clientWidth+12),behavior:"smooth"})},4500))}
+function terbang(id){if(diam)return;const d=document.createElement("div");d.className="terbang";d.innerHTML=foto(prod(id));d.style.left=innerWidth/2-27+"px";d.style.top=innerHeight/2+"px";document.body.append(d);
+ const t=$("#jml").getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform=`translate(${t.left-innerWidth/2+18}px,${t.top-innerHeight/2-18}px) scale(.3)`;d.style.opacity=".4"}));
+ setTimeout(()=>{d.remove();const j=$("#jml");j.classList.remove("pop");void j.offsetWidth;j.classList.add("pop")},700)}
 function grid(){let l=P.filter(p=>(kat==="Semua"||p.k===kat)&&p.n.toLowerCase().includes(q));
  if(urut)l=[...l].sort((a,b)=>(a.v[0][1]-b.v[0][1])*(urut==="a"?1:-1));
- $("#grid").innerHTML=l.map(p=>`<button class="card" data-buka="${p.id}"><div class="foto">${foto(p)}</div><div class="info"><b>${p.n}</b><span class="harga">${rp(p.v[0][1])}</span><span class="redup">mulai ${p.v[0][0]}</span></div></button>`).join("")||`<p>Tidak ada kue yang cocok. Coba kata lain.</p>`}
+ $("#grid").innerHTML=l.map(kartu).join("")||`<p>Tidak ada kue yang cocok. Coba kata lain.</p>`}
 function detail(){const p=prod(pilih.id),d=$("#dlg"),v=p.v[pilih.v];
  d.innerHTML=`<div class="foto" style="height:220px">${foto(p)}</div><div class="isi"><h2>${p.n}</h2><div class="harga">${rp(v[1]*pilih.q)}</div><p>${p.d}</p>
  <div class="chips">${p.v.map((v,i)=>`<button class="chip" data-var="${i}" aria-pressed="${i===pilih.v}">${v[0]}</button>`).join("")}</div>
@@ -155,12 +202,14 @@ async function render(){const h=location.hash.slice(1)||"beranda";if($("#dlg").o
  document.querySelectorAll(".tabbar a").forEach(a=>a.classList.toggle("on",h.startsWith(a.hash.slice(1))));scrollTo(0,0)}
 function tambah(){const sku=prod(pilih.id).v[pilih.v][3],c=S.cart.find(c=>c.sku===sku);c?c.q+=pilih.q:S.cart.push({sku,q:pilih.q});simpan();badge()}
 document.addEventListener("click",e=>{const t=e.target.closest("button,[data-bayar]");if(!t)return;const d=t.dataset;
- if(d.kat){kat=d.kat;beranda()}
+ if(d.kat){kat=d.kat;document.querySelectorAll(".chip[data-kat]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.kat===kat));grid();if(t.classList.contains("banner"))$("#katalog").scrollIntoView({behavior:"smooth"})}
+ else if(d.aksi==="katalog")$("#katalog").scrollIntoView({behavior:"smooth"})
+ else if(d.geser){const g=$("#slider");g.scrollBy({left:d.geser*g.clientWidth*.65,behavior:"smooth"})}
  else if(d.buka){pilih={id:d.buka,v:0,q:1};detail()}
  else if(d.var){pilih.v=+d.var;detail()}
  else if(d.dq){pilih.q=Math.max(1,pilih.q+ +d.dq);detail()}
  else if(d.aksi==="tutup")$("#dlg").close();
- else if(d.aksi==="tambah"){tambah();$("#dlg").close();toast("Masuk keranjang")}
+ else if(d.aksi==="tambah"){tambah();$("#dlg").close();toast("Masuk keranjang");terbang(pilih.id)}
  else if(d.aksi==="beli"){tambah();location.hash="checkout"}
  else if(d.c){const c=S.cart[d.c];c.q=Math.max(1,c.q+ +d.d);simpan();badge();keranjang()}
  else if(d.hapus){S.cart.splice(+d.hapus,1);simpan();badge();keranjang()}
@@ -170,7 +219,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-bay
  else if(d.bayar){t.disabled=true;api(`order/${d.bayar}/bayar?kunci=${d.k}`,{}).then(render,e=>{toast(e.message);t.disabled=false})}
 });
 document.addEventListener("input",e=>{const t=e.target;
- if(t.id==="cari"){q=t.value.toLowerCase();if(!$("#grid")){history.replaceState(null,"","#beranda");render()}grid()}
+ if(t.id==="cari"){q=t.value.toLowerCase();if(!$("#grid")){history.replaceState(null,"","#beranda");render()}else{if(q&&kat!=="Semua"){kat="Semua";document.querySelectorAll(".chip[data-kat]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.kat===kat))}grid();if(q)$("#katalog").scrollIntoView()}}
  else if(t.id==="urut"){urut=t.value;grid()}
  else if(t.dataset.a){S.alamat[t.dataset.a]=t.value;simpan()}
  else if(t.name==="kurir"||t.name==="bayar"){S[t.name]=t.value;simpan();$("#ring").innerHTML=ringkasan()}
